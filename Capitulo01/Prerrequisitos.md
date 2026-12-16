@@ -224,7 +224,7 @@ Debe aparecer `listo` debajo de la celda. Borre `prueba.ipynb` al terminar. Si e
 
 ## Checklist final
 
-Use esta lista para confirmar que cada paso de la preparación quedó bien. Marque una casilla solo cuando vea el resultado indicado. Si alguna no se cumple, vuelva al paso señalado entre paréntesis.
+Use esta lista para confirmar que cada paso de la preparación quedó bien. Marque una casilla solo cuando vea el resultado indicado. Si alguna no se cumple, vuelva al paso señalado entre paréntesis. Las casillas se marcan con un clic en la página del taller; las marcas se guardan solo en su navegador y siguen ahí si vuelve a abrir la página.
 
 **Python y librerías (PowerShell)**
 
