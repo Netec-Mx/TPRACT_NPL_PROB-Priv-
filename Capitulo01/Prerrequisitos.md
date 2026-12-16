@@ -218,9 +218,17 @@ Después, en Visual Studio Code:
 1. **Archivo > Nuevo archivo**.
 2. Guárdelo como `prueba.ipynb` en el escritorio.
 3. Pulse **Seleccionar kernel** y elija **Python 3.11**.
-4. Cree una celda de código, pegue `print("listo")` y pulse el triángulo de ejecutar.
+4. Cree una celda de código, pegue `print("listo")` y pulse el triángulo de ejecutar. Debe aparecer `listo` debajo de la celda.
+5. Cree otra celda de código, pegue este código y ejecútelo:
 
-Debe aparecer `listo` debajo de la celda. Borre `prueba.ipynb` al terminar. Si el kernel no aparece, repita el paso 5 de la instalación y vuelva a abrir Visual Studio Code.
+   ```python
+   import sys
+   print(sys.version)
+   ```
+
+   Debajo de la celda debe aparecer un texto que empieza con `3.11.9`, seguido de datos entre paréntesis, por ejemplo `3.11.9 (tags/v3.11.9:...) [MSC v.1938 64 bit (AMD64)]`. Esto confirma que el cuaderno usa Python 3.11.9 y no otra versión instalada en el equipo.
+
+Borre `prueba.ipynb` al terminar. Si el kernel no aparece, repita el paso 5 de la instalación y vuelva a abrir Visual Studio Code.
 
 ## Checklist final
 
@@ -244,9 +252,13 @@ Use esta lista para confirmar que cada paso de la preparación quedó bien. Marq
 
 - [ ] `code --version` responde con un número de versión (paso 6).
 - [ ] `code --list-extensions` incluye `ms-python.python`, `ms-toolsai.jupyter` y `ms-ceintl.vscode-language-pack-es` (paso 7).
-- [ ] Los menús están en español y existe **Terminal > Nueva terminal** (paso 8).
-- [ ] En un cuaderno de prueba, **Seleccionar kernel** ofrece **Python 3.11** y la celda `print("listo")` muestra `listo` (pasos 5 y 8).
-- [ ] Una celda con `import sys; print(sys.version)` empieza con `3.11.9` (paso 5).
+- [ ] Los menús de Visual Studio Code están en español: en la barra superior aparece el menú **Terminal** y, al abrirlo, la opción **Nueva terminal** (paso 8).
+
+Los tres puntos siguientes se revisan en el cuaderno `prueba.ipynb` de la sección [Comprobar que el equipo está listo](#comprobar-que-el-equipo-está-listo):
+
+- [ ] Al pulsar **Seleccionar kernel**, arriba a la derecha del cuaderno, aparece la opción **Python 3.11** y queda seleccionada (paso 5).
+- [ ] La celda con `print("listo")` muestra el texto `listo` debajo de la celda (paso 5).
+- [ ] La celda con `import sys` y `print(sys.version)` muestra un texto que empieza con `3.11.9` (paso 5).
 
 **Equipo y seguridad**
 
