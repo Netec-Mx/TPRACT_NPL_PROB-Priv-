@@ -103,10 +103,10 @@ La primera línea debe terminar en `\Python311\python.exe`. Si no es así, desin
 
 > **Importante: use una conexión por cable.** En este paso se descargan pip y varias librerías, en total más de 100 MB. Por wifi (inalámbrica) la descarga puede tardar mucho o cortarse. Conecte el equipo a la red con cable de red (Ethernet) antes de empezar. Si solo hay wifi, acérquese al módem y no cierre la ventana de PowerShell mientras descarga.
 
-pip es el programa que agrega librerías a Python. Este comando deja pip en la versión 23.3.2.
+pip es el programa que agrega librerías a Python. Este comando deja pip en la versión 23.3.2. La opción `--disable-pip-version-check` evita que pip revise si hay versiones más nuevas, para que no aparezcan avisos de actualización; no cambia lo que se instala.
 
 ```powershell
-python -m pip install --upgrade pip==23.3.2
+python -m pip install --upgrade pip==23.3.2 --disable-pip-version-check
 ```
 
 Al final debe verse una línea parecida a `Successfully installed pip-23.3.2`.
@@ -114,7 +114,7 @@ Al final debe verse una línea parecida a `Successfully installed pip-23.3.2`.
 Este comando instala las librerías que usa el cuaderno: tablas, números, gráficos, el separador de datos y el motor que ejecuta las celdas.
 
 ```powershell
-python -m pip install numpy==1.26.4 pandas==2.2.0 matplotlib==3.8.2 scikit-learn==1.4.0 ipykernel==6.29.0
+python -m pip install numpy==1.26.4 pandas==2.2.0 matplotlib==3.8.2 scikit-learn==1.4.0 ipykernel==6.29.0 --disable-pip-version-check
 ```
 
 Espere hasta ver `Successfully installed`. Si alguna librería ya estaba en esa versión, el mensaje puede decir que el requisito ya está cumplido. En ambos casos puede seguir.
@@ -122,8 +122,7 @@ Espere hasta ver `Successfully installed`. Si alguna librería ya estaba en esa 
 > **Aviso sobre lo que verá en pantalla:**
 >
 > - La línea `Successfully installed` es larga: además de las cinco librerías, menciona otros paquetes que ellas necesitan (por ejemplo `scipy`, `ipython` o `pyzmq`), cada uno con su propio número de versión. Es normal. Lo importante es que en esa lista aparezcan `numpy-1.26.4`, `pandas-2.2.0`, `matplotlib-3.8.2`, `scikit-learn-1.4.0` e `ipykernel-6.29.0`.
-> - Al final pueden aparecer dos líneas que empiezan con `[notice]` y dicen que hay una versión más reciente de pip, por ejemplo `A new release of pip is available: 23.3.2 -> 26.3.1`. Es solo un aviso, no un error.
-> - **No actualice pip ni las librerías**, aunque el mensaje lo sugiera. El taller se probó con las versiones que instalan estos comandos (pip 23.3.2 y las librerías indicadas); use esas.
+> - **No actualice pip ni las librerías.** Si en algún momento ve un mensaje que sugiere una versión más reciente, ignórelo. El taller se probó con las versiones que instalan estos comandos (pip 23.3.2 y las librerías indicadas); use esas.
 
 ### 5. Registrar Python en Visual Studio Code
 
