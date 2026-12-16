@@ -94,7 +94,7 @@ Ejecute las celdas de arriba hacia abajo. Cada una usa lo que calcularon las ant
    mkdir data, data\raw, data\processed, notebooks, src, results, tests, docs
    ```
 
-6. Este comando pregunta qué Python hay en el equipo. Debe responder `Python 3.12.1`. Si el texto es otro, o si PowerShell dice que no reconoce `python`, avise a quien preparó el servidor. No instale nada.
+6. Este comando pregunta qué Python hay en el equipo. Debe responder `Python 3.11.9`. Si el texto es otro, o si PowerShell dice que no reconoce `python`, avise a quien preparó el servidor. No instale nada.
 
    ```powershell
    python --version
@@ -110,7 +110,7 @@ Ejecute las celdas de arriba hacia abajo. Cada una usa lo que calcularon las ant
    01_asistente_probabilistico_bancario.ipynb
    ```
 
-   Visual Studio Code abre el cuaderno. Arriba a la derecha pulse **Seleccionar kernel** (Select Kernel) y elija **Python 3.12**. El kernel es el programa que ejecuta las celdas. Si no aparece, avise a quien preparó el equipo.
+   Visual Studio Code abre el cuaderno. Arriba a la derecha pulse **Seleccionar kernel** (Select Kernel) y elija **Python 3.11**. El kernel es el programa que ejecuta las celdas. Si no aparece, avise a quien preparó el equipo.
 
 10. Pulse **+ Markdown** para crear una celda de texto. Escriba:
 
@@ -126,7 +126,7 @@ Ejecute las celdas de arriba hacia abajo. Cada una usa lo que calcularon las ant
 
 - El explorador muestra la carpeta `taller-pln-probabilistico` y sus subcarpetas.
 - Existe el archivo `notebooks/01_asistente_probabilistico_bancario.ipynb`.
-- El kernel del cuaderno es Python 3.12.
+- El kernel del cuaderno es Python 3.11.
 
 **Verificación:**
 
@@ -162,7 +162,7 @@ print("Raíz del proyecto:", ROOT)
 print("Estructura obligatoria verificada.")
 ```
 
-Debe imprimir una versión `3.12` y una ruta de Windows que termine en `taller-pln-probabilistico`.
+Debe imprimir la versión `3.11.9` y una ruta de Windows que termine en `taller-pln-probabilistico`.
 
 ---
 
@@ -1169,18 +1169,18 @@ Al final del cuaderno, cree una celda Markdown y copie estas limitaciones:
 
 **Qué hacer:**
 
-1. Arriba a la derecha del cuaderno, pulse el nombre del kernel y elija **Python 3.12**.
+1. Arriba a la derecha del cuaderno, pulse el nombre del kernel y elija **Python 3.11**.
 2. En la terminal de PowerShell, dentro de la carpeta del taller, compruebe el programa disponible:
 
    ```powershell
    python --version
    ```
 
-   Debe decir `Python 3.12.1`.
+   Debe decir `Python 3.11.9`.
 
 3. Vuelva a ejecutar las celdas desde la primera. En el cuaderno, abra el menú **...** de la barra y elija **Ejecutar todo** (Run All).
 
-Si Python 3.12 no aparece en la lista, detenga el taller y pida la revisión del equipo. La instalación está descrita en [Prerequisitos.md](../Prerequisitos.md). No ejecute instaladores durante la práctica.
+Si Python 3.11 no aparece en la lista, detenga el taller y pida la revisión del equipo. La instalación está descrita en [Prerrequisitos.md](Prerrequisitos.md). No ejecute instaladores durante la práctica.
 
 ### 2. El corrector deja la palabra igual, o la perplejidad sin suavizado sale infinita
 

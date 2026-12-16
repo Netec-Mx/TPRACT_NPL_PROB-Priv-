@@ -21,7 +21,7 @@ El taller se realiza en **Windows Server**, con **Visual Studio Code** ya abiert
 | Programa | Versión |
 |---|---|
 | Visual Studio Code | Actual |
-| Python | 3.12.1 |
+| Python | 3.11.9 |
 | pip | 23.3.2 |
 | NumPy | 1.26.4 |
 | pandas | 2.2.0 |
@@ -35,7 +35,7 @@ Extensiones de Visual Studio Code, para la misma cuenta:
 - Jupyter (Microsoft)
 - Spanish Language Pack (recomendado, para que los menús coincidan con la guía)
 
-`python` debe responder en PowerShell sin activar un entorno. Al escribir `python --version` debe aparecer `Python 3.12.1`.
+`python` debe responder en PowerShell sin activar un entorno. Al escribir `python --version` debe aparecer `Python 3.11.9`.
 
 ## Instalación
 
@@ -59,12 +59,12 @@ Este comando le indica a Windows que use una conexión cifrada actual al descarg
 
 No muestra un resultado. Si el cursor queda libre y no aparece texto en rojo, continúe.
 
-### 3. Instalar Python 3.12.1
+### 3. Instalar Python 3.11.9
 
-Este comando descarga el instalador oficial de Python 3.12.1 y lo guarda en la carpeta temporal del usuario.
+Este comando descarga el instalador oficial de Python 3.11.9 y lo guarda en la carpeta temporal del usuario.
 
 ```powershell
-Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.12.1/python-3.12.1-amd64.exe" -OutFile "$env:TEMP\python-3.12.1-amd64.exe" -UseBasicParsing
+Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe" -OutFile "$env:TEMP\python-3.11.9-amd64.exe" -UseBasicParsing
 ```
 
 Espere a que termine. La ventana no muestra una barra de avance; el cursor vuelve cuando el archivo ya está guardado.
@@ -72,7 +72,7 @@ Espere a que termine. La ventana no muestra una barra de avance; el cursor vuelv
 Este comando instala Python solo para el usuario actual, incluye pip y agrega `python` a la ruta de programas. No pide confirmar pantallas.
 
 ```powershell
-Start-Process -FilePath "$env:TEMP\python-3.12.1-amd64.exe" -ArgumentList "/quiet", "InstallAllUsers=0", "PrependPath=1", "Include_pip=1", "Include_test=0" -Wait
+Start-Process -FilePath "$env:TEMP\python-3.11.9-amd64.exe" -ArgumentList "/quiet", "InstallAllUsers=0", "PrependPath=1", "Include_pip=1", "Include_test=0" -Wait
 ```
 
 La instalación puede tardar unos minutos. Cuando el cursor vuelva, Python ya está en el equipo.
@@ -83,13 +83,21 @@ Este comando actualiza, en la ventana ya abierta, la lista de programas disponib
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "User") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "Machine")
 ```
 
-Compruebe la versión. Debe imprimir `Python 3.12.1`.
+Compruebe la versión. Debe imprimir `Python 3.11.9`.
 
 ```powershell
 python --version
 ```
 
 Si PowerShell dice que no reconoce `python`, cierre la ventana, ábrala de nuevo y repita `python --version`.
+
+Si aparece otra versión, por ejemplo `Python 3.12.1`, el equipo ya tenía otro Python que se encuentra antes en la ruta de programas. Este comando muestra todas las copias de Python, en el orden en que Windows las busca:
+
+```powershell
+where.exe python
+```
+
+La primera línea debe terminar en `\Python311\python.exe`. Si no es así, desinstale la otra versión desde **Configuración > Aplicaciones** o quítela de la variable `Path`, cierre PowerShell, ábralo de nuevo y repita `python --version`.
 
 ### 4. Instalar pip 23.3.2 y las librerías
 
@@ -111,13 +119,13 @@ Espere hasta ver `Successfully installed`. Si alguna librería ya estaba en esa 
 
 ### 5. Registrar Python en Visual Studio Code
 
-Este comando publica el Python instalado con el nombre **Python 3.12**, que es el que el cuaderno debe usar.
+Este comando publica el Python instalado con el nombre **Python 3.11**, que es el que el cuaderno debe usar.
 
 ```powershell
-python -m ipykernel install --user --name nlp-bancario-py312 --display-name "Python 3.12"
+python -m ipykernel install --user --name nlp-bancario-py311 --display-name "Python 3.11"
 ```
 
-Debe aparecer una ruta que termina en `nlp-bancario-py312` y un texto de instalación correcta.
+Debe aparecer una ruta que termina en `nlp-bancario-py311` y un texto de instalación correcta.
 
 Si PowerShell responde que no puede ejecutar scripts porque la ejecución está deshabilitada, aplique esta permiso solo en la ventana actual y vuelva a lanzar el comando anterior:
 
@@ -194,7 +202,7 @@ python -c "import numpy, pandas, matplotlib, sklearn; print('librerias listas')"
 
 Resultado esperado:
 
-- `Python 3.12.1`
+- `Python 3.11.9`
 - una línea de pip que mencione `23.3.2`
 - el texto `librerias listas`
 
@@ -202,10 +210,44 @@ Después, en Visual Studio Code:
 
 1. **Archivo > Nuevo archivo**.
 2. Guárdelo como `prueba.ipynb` en el escritorio.
-3. Pulse **Seleccionar kernel** y elija **Python 3.12**.
+3. Pulse **Seleccionar kernel** y elija **Python 3.11**.
 4. Cree una celda de código, pegue `print("listo")` y pulse el triángulo de ejecutar.
 
 Debe aparecer `listo` debajo de la celda. Borre `prueba.ipynb` al terminar. Si el kernel no aparece, repita el paso 5 de la instalación y vuelva a abrir Visual Studio Code.
+
+## Checklist final
+
+Use esta lista para confirmar que cada paso de la preparación quedó bien. Marque una casilla solo cuando vea el resultado indicado. Si alguna no se cumple, vuelva al paso señalado entre paréntesis.
+
+**Python y librerías (PowerShell)**
+
+- [ ] `python --version` muestra exactamente `Python 3.11.9` (paso 3).
+- [ ] La primera línea de `where.exe python` termina en `\Python311\python.exe` (paso 3).
+- [ ] `python -m pip --version` muestra `pip 23.3.2` y una ruta que contiene `Python311` (paso 4).
+- [ ] Este comando imprime `numpy 1.26.4`, `pandas 2.2.0`, `matplotlib 3.8.2` y `scikit-learn 1.4.0` (paso 4):
+
+  ```powershell
+  python -c "import numpy, pandas, matplotlib, sklearn; print('numpy', numpy.__version__); print('pandas', pandas.__version__); print('matplotlib', matplotlib.__version__); print('scikit-learn', sklearn.__version__)"
+  ```
+
+- [ ] `python -m pip show ipykernel` muestra `Version: 6.29.0` (paso 4).
+- [ ] `jupyter kernelspec list` muestra el kernel `nlp-bancario-py311` (paso 5). Si PowerShell no reconoce `jupyter`, use `python -m jupyter kernelspec list`.
+
+**Visual Studio Code**
+
+- [ ] `code --version` responde con un número de versión (paso 6).
+- [ ] `code --list-extensions` incluye `ms-python.python`, `ms-toolsai.jupyter` y `ms-ceintl.vscode-language-pack-es` (paso 7).
+- [ ] Los menús están en español y existe **Terminal > Nueva terminal** (paso 8).
+- [ ] En un cuaderno de prueba, **Seleccionar kernel** ofrece **Python 3.11** y la celda `print("listo")` muestra `listo` (pasos 5 y 8).
+- [ ] Una celda con `import sys; print(sys.version)` empieza con `3.11.9` (paso 5).
+
+**Equipo y seguridad**
+
+- [ ] La cuenta preparada es la misma que usará el participante.
+- [ ] Se borró `prueba.ipynb` del escritorio.
+- [ ] No hay mensajes reales de clientes ni datos bancarios en el equipo de práctica.
+
+Cuando todas las casillas estén marcadas, el ambiente está listo para la práctica.
 
 ## Qué conviene haber visto en el curso
 
