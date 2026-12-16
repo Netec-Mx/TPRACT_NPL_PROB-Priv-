@@ -101,6 +101,8 @@ La primera línea debe terminar en `\Python311\python.exe`. Si no es así, desin
 
 ### 4. Instalar pip 23.3.2 y las librerías
 
+> **Importante: use una conexión por cable.** En este paso se descargan pip y varias librerías, en total más de 100 MB. Por wifi (inalámbrica) la descarga puede tardar mucho o cortarse. Conecte el equipo a la red con cable de red (Ethernet) antes de empezar. Si solo hay wifi, acérquese al módem y no cierre la ventana de PowerShell mientras descarga.
+
 pip es el programa que agrega librerías a Python. Este comando deja pip en la versión 23.3.2.
 
 ```powershell
@@ -116,6 +118,12 @@ python -m pip install numpy==1.26.4 pandas==2.2.0 matplotlib==3.8.2 scikit-learn
 ```
 
 Espere hasta ver `Successfully installed`. Si alguna librería ya estaba en esa versión, el mensaje puede decir que el requisito ya está cumplido. En ambos casos puede seguir.
+
+> **Aviso sobre lo que verá en pantalla:**
+>
+> - La línea `Successfully installed` es larga: además de las cinco librerías, menciona otros paquetes que ellas necesitan (por ejemplo `scipy`, `ipython` o `pyzmq`), cada uno con su propio número de versión. Es normal. Lo importante es que en esa lista aparezcan `numpy-1.26.4`, `pandas-2.2.0`, `matplotlib-3.8.2`, `scikit-learn-1.4.0` e `ipykernel-6.29.0`.
+> - Al final pueden aparecer dos líneas que empiezan con `[notice]` y dicen que hay una versión más reciente de pip, por ejemplo `A new release of pip is available: 23.3.2 -> 26.3.1`. Es solo un aviso, no un error.
+> - **No actualice pip ni las librerías**, aunque el mensaje lo sugiera. El taller se probó con las versiones que instalan estos comandos (pip 23.3.2 y las librerías indicadas); use esas.
 
 ### 5. Registrar Python en Visual Studio Code
 
