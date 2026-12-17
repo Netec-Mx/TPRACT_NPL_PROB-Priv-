@@ -197,92 +197,54 @@ code --install-extension MS-CEINTL.vscode-language-pack-es
 
 Al volver a abrir, los menús deben estar en español. Confirme que existe **Terminal > Nueva terminal**.
 
-## Comprobar que el equipo está listo
-
-Cierre PowerShell, ábralo de nuevo con la misma cuenta y ejecute una línea cada vez:
-
-```powershell
-python --version
-python -m pip --version
-python -c "import numpy, pandas, matplotlib, sklearn; print('librerias listas')"
-```
-
-Resultado esperado:
-
-- `Python 3.11.9`
-- una línea de pip que mencione `23.3.2`
-- el texto `librerias listas`
-
-Después, en Visual Studio Code, cree un cuaderno de prueba:
-
-1. Seleccione **Archivo > Nuevo archivo**.
-2. En la lista que aparece, seleccione **Jupyter Notebook**.
-3. Guarde el archivo con **Archivo > Guardar como**, en el **Escritorio**, con el nombre `prueba.ipynb`.
-4. En la parte superior derecha del cuaderno, haga clic en **Seleccionar kernel**.
-5. Seleccione **Entornos de Python** (Python Environments).
-6. Busque y seleccione **Python 3.11**. Aparece con la versión `3.11.9` y una ruta que termina en `Python311\python.exe`. Después, arriba a la derecha del cuaderno se ve esa versión en lugar de **Seleccionar kernel**.
-7. Pulse **+ Código**, pegue `print("listo")` en la celda y pulse el triángulo de ejecutar que está a la izquierda de la celda. Debe aparecer `listo` debajo de la celda.
-8. Pulse otra vez **+ Código**, pegue este código en la nueva celda y ejecútelo:
-
-   ```python
-   import sys
-   print(sys.version)
-   ```
-
-   Debajo de la celda debe aparecer un texto que empieza con `3.11.9`, seguido de datos entre paréntesis, por ejemplo `3.11.9 (tags/v3.11.9:...) [MSC v.1938 64 bit (AMD64)]`. Esto confirma que el cuaderno usa Python 3.11.9 y no otra versión instalada en el equipo.
-
-9. Cierre el cuaderno. En el Escritorio, haga clic derecho en `prueba.ipynb` y elija **Eliminar**. El archivo solo servía para esta comprobación.
-
-Si **Python 3.11** no aparece en la lista del punto 6, cierre Visual Studio Code, vuelva a abrirlo y repita desde el punto 4. Si sigue sin aparecer, revise que `python --version` muestre `Python 3.11.9` (paso 3 de la instalación) y que estén instaladas las extensiones Python y Jupyter (paso 7). Como alternativa, en el punto 5 puede elegir **Kernel de Jupyter existente** (Existing Jupyter Kernel) y después **Python 3.11**, el kernel registrado en el paso 5 de la instalación.
-
 ## Checklist final
 
-Use esta lista para confirmar que cada paso de la preparación quedó bien. Marque una casilla solo cuando vea el resultado indicado. Si alguna no se cumple, vuelva al paso de la instalación señalado entre paréntesis. Los comandos de esta lista se escriben en una ventana de PowerShell nueva, abierta con la misma cuenta. Las casillas se marcan con un clic en la página del taller; las marcas se guardan solo en su navegador y siguen ahí si vuelve a abrir la página.
+Use esta lista para confirmar que el ambiente quedó bien preparado. Siga los puntos en orden y marque cada casilla cuando haya hecho lo que indica y vea el resultado esperado. Si un resultado no coincide, vuelva al paso de la instalación señalado entre paréntesis. Las casillas se marcan con un clic en la página del taller; las marcas se guardan solo en su navegador y siguen ahí si vuelve a abrir la página.
 
-**Python y librerías (PowerShell)**
+### Python y librerías
 
-- [ ] `python --version` muestra exactamente `Python 3.11.9` (paso 3).
-- [ ] La primera línea de `where.exe python` termina en `\Python311\python.exe` (paso 3).
-- [ ] `python -m pip --version` muestra `pip 23.3.2` y una ruta que contiene `Python311` (paso 4).
-- [ ] Este comando imprime `numpy 1.26.4`, `pandas 2.2.0`, `matplotlib 3.8.2` y `scikit-learn 1.4.0` (paso 4):
+Cierre PowerShell, ábralo de nuevo con la misma cuenta y ejecute cada comando por separado.
+
+- [ ] Ejecute `python --version`. Debe mostrar exactamente `Python 3.11.9` (paso 3).
+- [ ] Ejecute `where.exe python`. La primera línea debe terminar en `\Python311\python.exe` (paso 3).
+- [ ] Ejecute `python -m pip --version`. Debe mostrar `pip 23.3.2` y una ruta que contiene `Python311` (paso 4).
+- [ ] Ejecute este comando. Debe mostrar `numpy 1.26.4`, `pandas 2.2.0`, `matplotlib 3.8.2` y `scikit-learn 1.4.0` (paso 4):
 
   ```powershell
   python -c "import numpy, pandas, matplotlib, sklearn; print('numpy', numpy.__version__); print('pandas', pandas.__version__); print('matplotlib', matplotlib.__version__); print('scikit-learn', sklearn.__version__)"
   ```
 
-- [ ] `python -m pip show ipykernel` muestra `Version: 6.29.0` (paso 4).
-- [ ] `jupyter kernelspec list` muestra el kernel `nlp-bancario-py311` (paso 5). Si PowerShell no reconoce `jupyter`, use `python -m jupyter kernelspec list`.
+- [ ] Ejecute `python -m pip show ipykernel`. Debe mostrar `Version: 6.29.0` (paso 4).
+- [ ] Ejecute `jupyter kernelspec list`. Debe aparecer el kernel `nlp-bancario-py311` (paso 5). Si PowerShell no reconoce `jupyter`, use `python -m jupyter kernelspec list`.
 
-**Visual Studio Code**
+### Visual Studio Code
 
-Los dos primeros puntos se revisan en PowerShell; el tercero, en Visual Studio Code.
+- [ ] En PowerShell, ejecute `code --version`. Debe mostrar un número de versión (paso 6).
+- [ ] En PowerShell, ejecute `code --list-extensions`. La lista debe incluir `ms-python.python`, `ms-toolsai.jupyter` y `ms-ceintl.vscode-language-pack-es` (paso 7).
+- [ ] Abra Visual Studio Code. Los menús deben estar en español: en la barra superior aparece el menú **Terminal** y, al abrirlo, la opción **Nueva terminal** (paso 8).
 
-- [ ] `code --version` responde con un número de versión (paso 6).
-- [ ] `code --list-extensions` incluye `ms-python.python`, `ms-toolsai.jupyter` y `ms-ceintl.vscode-language-pack-es` (paso 7).
-- [ ] Los menús de Visual Studio Code están en español: en la barra superior aparece el menú **Terminal** y, al abrirlo, la opción **Nueva terminal** (paso 8).
+### Cuaderno de prueba
 
-Para revisar los tres puntos siguientes, cree un cuaderno de prueba:
+Este cuaderno solo sirve para comprobar que Visual Studio Code ejecuta código con Python 3.11.9. Al final se borra.
 
-1. En Visual Studio Code, seleccione **Archivo > Nuevo archivo**.
-2. Seleccione **Jupyter Notebook**.
-3. Guarde el archivo como `prueba.ipynb`, en el Escritorio.
-4. En la parte superior derecha, haga clic en **Seleccionar kernel**.
-5. Seleccione **Entornos de Python**.
-6. Busque y seleccione **Python 3.11**.
-7. Pulse **+ Código**, pegue `print("listo")` y ejecute la celda con el triángulo de la izquierda.
-8. Pulse otra vez **+ Código**, pegue `import sys; print(sys.version)` y ejecute la celda.
+- [ ] Cree el cuaderno: en Visual Studio Code seleccione **Archivo > Nuevo archivo** y elija **Jupyter Notebook**. Guárdelo con **Archivo > Guardar como**, en el **Escritorio**, con el nombre `prueba.ipynb` (paso 7).
+- [ ] Elija el kernel: en la parte superior derecha del cuaderno haga clic en **Seleccionar kernel**, seleccione **Entornos de Python** y después **Python 3.11**. Debe aparecer con la versión `3.11.9` y una ruta que termina en `Python311\python.exe` (pasos 3 y 7).
 
-Al terminar, cierre el cuaderno y borre `prueba.ipynb` del Escritorio. Los mismos pasos, con más detalle, están en [Comprobar que el equipo está listo](#comprobar-que-el-equipo-está-listo).
+  Si **Python 3.11** no aparece, cierre Visual Studio Code, vuelva a abrirlo y repita este punto. Como alternativa, después de **Seleccionar kernel** puede elegir **Kernel de Jupyter existente** (Existing Jupyter Kernel) y luego **Python 3.11**, el kernel registrado en el paso 5.
 
-- [ ] Con los puntos 4 a 6, **Python 3.11** (versión `3.11.9`) aparece en **Entornos de Python** y queda seleccionado en el cuaderno (pasos 3 y 7).
-- [ ] Con el punto 7, la celda `print("listo")` muestra el texto `listo` debajo de la celda (pasos 5 y 7).
-- [ ] Con el punto 8, la celda muestra un texto que empieza con `3.11.9` (paso 3).
+- [ ] Pulse **+ Código**, pegue `print("listo")` y ejecute la celda con el triángulo que está a su izquierda. Debajo de la celda debe aparecer `listo` (pasos 5 y 7).
+- [ ] Pulse otra vez **+ Código**, pegue este código y ejecute la celda. Debajo debe aparecer un texto que empieza con `3.11.9`, por ejemplo `3.11.9 (tags/v3.11.9:...) [MSC v.1938 64 bit (AMD64)]`. Así se confirma que el cuaderno usa Python 3.11.9 y no otra versión instalada en el equipo (paso 3).
 
-**Equipo y seguridad**
+  ```python
+  import sys
+  print(sys.version)
+  ```
 
-- [ ] La cuenta preparada es la misma que usará el participante.
-- [ ] Al terminar la prueba del cuaderno, ya borró el archivo `prueba.ipynb` del Escritorio.
-- [ ] No hay mensajes reales de clientes ni datos bancarios en el equipo de práctica.
+### Equipo y seguridad
+
+- [ ] Borre el archivo `prueba.ipynb`: cierre el cuaderno y, en el Escritorio, haga clic derecho sobre `prueba.ipynb` y elija **Eliminar**.
+- [ ] Confirme que la preparación se hizo con la misma cuenta que usará el participante.
+- [ ] Confirme que en el equipo no hay mensajes reales de clientes ni datos bancarios.
 
 Cuando todas las casillas estén marcadas, el ambiente está listo para la práctica.
 

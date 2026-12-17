@@ -94,7 +94,7 @@ Ejecute las celdas de arriba hacia abajo. Cada una usa lo que calcularon las ant
    mkdir data, data\raw, data\processed, notebooks, src, results, tests, docs
    ```
 
-6. Este comando pregunta qué Python hay en el equipo. Debe responder `Python 3.11.9`. Si el texto es otro, o si PowerShell dice que no reconoce `python`, avise a quien preparó el servidor. No instale nada.
+6. Este comando pregunta qué Python hay en el equipo. Debe responder `Python 3.11.9`. Si el texto es otro, o si PowerShell dice que no reconoce `python`, avise a quien preparó el equipo. No instale nada.
 
    ```powershell
    python --version
@@ -1165,7 +1165,7 @@ Al final del cuaderno, cree una celda Markdown y copie estas limitaciones:
 
 **Qué se ve:** el botón de kernel dice otra versión de Python, o una celda muestra en rojo `ModuleNotFoundError` al usar `pandas`, `numpy` o `sklearn`.
 
-**Qué suele pasar:** Visual Studio Code está usando un Python distinto del que preparó tecnología.
+**Qué suele pasar:** Visual Studio Code está usando un Python distinto del que se instaló al preparar el equipo.
 
 **Qué hacer:**
 
