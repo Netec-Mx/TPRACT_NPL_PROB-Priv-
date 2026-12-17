@@ -259,7 +259,18 @@ Use esta lista para confirmar que cada paso de la preparación quedó bien. Marq
 - [ ] `code --list-extensions` incluye `ms-python.python`, `ms-toolsai.jupyter` y `ms-ceintl.vscode-language-pack-es` (paso 7).
 - [ ] Los menús de Visual Studio Code están en español: en la barra superior aparece el menú **Terminal** y, al abrirlo, la opción **Nueva terminal** (paso 8).
 
-Los tres puntos siguientes se revisan en el cuaderno `prueba.ipynb` de la sección [Comprobar que el equipo está listo](#comprobar-que-el-equipo-está-listo). Si alguno falla, revise los pasos 3, 5 y 7 de la instalación.
+Para revisar los tres puntos siguientes, cree un cuaderno de prueba:
+
+1. En Visual Studio Code, seleccione **Archivo > Nuevo archivo**.
+2. Seleccione **Jupyter Notebook**.
+3. Guarde el archivo como `prueba.ipynb`, en el Escritorio.
+4. En la parte superior derecha, haga clic en **Seleccionar kernel**.
+5. Seleccione **Entornos de Python**.
+6. Busque y seleccione **Python 3.11**.
+7. Pulse **+ Código**, pegue `print("listo")` y ejecute la celda con el triángulo de la izquierda.
+8. Pulse otra vez **+ Código**, pegue `import sys; print(sys.version)` y ejecute la celda.
+
+Al terminar, cierre el cuaderno y borre `prueba.ipynb` del Escritorio. Si algún punto falla, revise los pasos 3, 5 y 7 de la instalación. Los mismos pasos, con más detalle, están en [Comprobar que el equipo está listo](#comprobar-que-el-equipo-está-listo).
 
 - [ ] En **Seleccionar kernel > Entornos de Python** aparece **Python 3.11** (versión `3.11.9`) y queda seleccionado en el cuaderno (puntos 4 a 6).
 - [ ] La celda con `print("listo")` muestra el texto `listo` debajo de la celda (punto 7).
@@ -268,7 +279,7 @@ Los tres puntos siguientes se revisan en el cuaderno `prueba.ipynb` de la secci�
 **Equipo y seguridad**
 
 - [ ] La cuenta preparada es la misma que usará el participante.
-- [ ] Al terminar la comprobación, ya borró el archivo `prueba.ipynb` del Escritorio (punto 9).
+- [ ] Al terminar la prueba del cuaderno, ya borró el archivo `prueba.ipynb` del Escritorio.
 - [ ] No hay mensajes reales de clientes ni datos bancarios en el equipo de práctica.
 
 Cuando todas las casillas estén marcadas, el ambiente está listo para la práctica.
