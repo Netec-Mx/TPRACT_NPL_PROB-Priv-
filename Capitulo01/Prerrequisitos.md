@@ -237,7 +237,7 @@ Si **Python 3.11** no aparece en la lista del punto 6, cierre Visual Studio Code
 
 ## Checklist final
 
-Use esta lista para confirmar que cada paso de la preparación quedó bien. Marque una casilla solo cuando vea el resultado indicado. Si alguna no se cumple, vuelva al paso señalado entre paréntesis. Las casillas se marcan con un clic en la página del taller; las marcas se guardan solo en su navegador y siguen ahí si vuelve a abrir la página.
+Use esta lista para confirmar que cada paso de la preparación quedó bien. Marque una casilla solo cuando vea el resultado indicado. Si alguna no se cumple, vuelva al paso de la instalación señalado entre paréntesis. Los comandos de esta lista se escriben en una ventana de PowerShell nueva, abierta con la misma cuenta. Las casillas se marcan con un clic en la página del taller; las marcas se guardan solo en su navegador y siguen ahí si vuelve a abrir la página.
 
 **Python y librerías (PowerShell)**
 
@@ -255,6 +255,8 @@ Use esta lista para confirmar que cada paso de la preparación quedó bien. Marq
 
 **Visual Studio Code**
 
+Los dos primeros puntos se revisan en PowerShell; el tercero, en Visual Studio Code.
+
 - [ ] `code --version` responde con un número de versión (paso 6).
 - [ ] `code --list-extensions` incluye `ms-python.python`, `ms-toolsai.jupyter` y `ms-ceintl.vscode-language-pack-es` (paso 7).
 - [ ] Los menús de Visual Studio Code están en español: en la barra superior aparece el menú **Terminal** y, al abrirlo, la opción **Nueva terminal** (paso 8).
@@ -270,11 +272,11 @@ Para revisar los tres puntos siguientes, cree un cuaderno de prueba:
 7. Pulse **+ Código**, pegue `print("listo")` y ejecute la celda con el triángulo de la izquierda.
 8. Pulse otra vez **+ Código**, pegue `import sys; print(sys.version)` y ejecute la celda.
 
-Al terminar, cierre el cuaderno y borre `prueba.ipynb` del Escritorio. Si algún punto falla, revise los pasos 3, 5 y 7 de la instalación. Los mismos pasos, con más detalle, están en [Comprobar que el equipo está listo](#comprobar-que-el-equipo-está-listo).
+Al terminar, cierre el cuaderno y borre `prueba.ipynb` del Escritorio. Los mismos pasos, con más detalle, están en [Comprobar que el equipo está listo](#comprobar-que-el-equipo-está-listo).
 
-- [ ] En **Seleccionar kernel > Entornos de Python** aparece **Python 3.11** (versión `3.11.9`) y queda seleccionado en el cuaderno (puntos 4 a 6).
-- [ ] La celda con `print("listo")` muestra el texto `listo` debajo de la celda (punto 7).
-- [ ] La celda con `import sys` y `print(sys.version)` muestra un texto que empieza con `3.11.9` (punto 8).
+- [ ] Con los puntos 4 a 6, **Python 3.11** (versión `3.11.9`) aparece en **Entornos de Python** y queda seleccionado en el cuaderno (pasos 3 y 7).
+- [ ] Con el punto 7, la celda `print("listo")` muestra el texto `listo` debajo de la celda (pasos 5 y 7).
+- [ ] Con el punto 8, la celda muestra un texto que empieza con `3.11.9` (paso 3).
 
 **Equipo y seguridad**
 
