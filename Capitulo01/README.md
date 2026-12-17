@@ -110,7 +110,7 @@ Ejecute las celdas de arriba hacia abajo. Cada una usa lo que calcularon las ant
    01_asistente_probabilistico_bancario.ipynb
    ```
 
-   Visual Studio Code abre el cuaderno. Arriba a la derecha pulse **Seleccionar kernel** (Select Kernel) y elija **Python 3.11**. El kernel es el programa que ejecuta las celdas. Si no aparece, avise a quien preparó el equipo.
+   Visual Studio Code abre el cuaderno. Arriba a la derecha pulse **Seleccionar kernel** (Select Kernel), elija **Entornos de Python** (Python Environments) y seleccione **Python 3.11**, que aparece con la versión `3.11.9`. El kernel es el programa que ejecuta las celdas. Si no aparece, avise a quien preparó el equipo.
 
 10. Pulse **+ Markdown** para crear una celda de texto. Escriba:
 
@@ -1169,7 +1169,7 @@ Al final del cuaderno, cree una celda Markdown y copie estas limitaciones:
 
 **Qué hacer:**
 
-1. Arriba a la derecha del cuaderno, pulse el nombre del kernel y elija **Python 3.11**.
+1. Arriba a la derecha del cuaderno, pulse el nombre del kernel, elija **Entornos de Python** (Python Environments) y seleccione **Python 3.11**, que aparece con la versión `3.11.9`.
 2. En la terminal de PowerShell, dentro de la carpeta del taller, compruebe el programa disponible:
 
    ```powershell

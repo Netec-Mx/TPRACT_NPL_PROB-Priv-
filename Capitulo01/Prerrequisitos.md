@@ -126,7 +126,7 @@ Espere hasta ver `Successfully installed`. Si alguna librería ya estaba en esa 
 
 ### 5. Registrar Python en Visual Studio Code
 
-Este comando publica el Python instalado con el nombre **Python 3.11**, que es el que el cuaderno debe usar.
+Este comando registra el Python instalado como kernel de Jupyter, con el nombre **Python 3.11**. Así Visual Studio Code lo reconoce para ejecutar las celdas del cuaderno.
 
 ```powershell
 python -m ipykernel install --user --name nlp-bancario-py311 --display-name "Python 3.11"
@@ -134,7 +134,7 @@ python -m ipykernel install --user --name nlp-bancario-py311 --display-name "Pyt
 
 Debe aparecer una ruta que termina en `nlp-bancario-py311` y un texto de instalación correcta.
 
-Si PowerShell responde que no puede ejecutar scripts porque la ejecución está deshabilitada, aplique esta permiso solo en la ventana actual y vuelva a lanzar el comando anterior:
+Si PowerShell responde que no puede ejecutar scripts porque la ejecución está deshabilitada, aplique este permiso solo en la ventana actual y vuelva a lanzar el comando anterior:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -213,13 +213,16 @@ Resultado esperado:
 - una línea de pip que mencione `23.3.2`
 - el texto `librerias listas`
 
-Después, en Visual Studio Code:
+Después, en Visual Studio Code, cree un cuaderno de prueba:
 
-1. **Archivo > Nuevo archivo**.
-2. Guárdelo como `prueba.ipynb` en el escritorio.
-3. Pulse **Seleccionar kernel** y elija **Python 3.11**.
-4. Cree una celda de código, pegue `print("listo")` y pulse el triángulo de ejecutar. Debe aparecer `listo` debajo de la celda.
-5. Cree otra celda de código, pegue este código y ejecútelo:
+1. Seleccione **Archivo > Nuevo archivo**.
+2. En la lista que aparece, seleccione **Jupyter Notebook**.
+3. Guarde el archivo con **Archivo > Guardar como**, en el **Escritorio**, con el nombre `prueba.ipynb`.
+4. En la parte superior derecha del cuaderno, haga clic en **Seleccionar kernel**.
+5. Seleccione **Entornos de Python** (Python Environments).
+6. Busque y seleccione **Python 3.11**. Aparece con la versión `3.11.9` y una ruta que termina en `Python311\python.exe`. Después, arriba a la derecha del cuaderno se ve esa versión en lugar de **Seleccionar kernel**.
+7. Pulse **+ Código**, pegue `print("listo")` en la celda y pulse el triángulo de ejecutar que está a la izquierda de la celda. Debe aparecer `listo` debajo de la celda.
+8. Pulse otra vez **+ Código**, pegue este código en la nueva celda y ejecútelo:
 
    ```python
    import sys
@@ -228,7 +231,9 @@ Después, en Visual Studio Code:
 
    Debajo de la celda debe aparecer un texto que empieza con `3.11.9`, seguido de datos entre paréntesis, por ejemplo `3.11.9 (tags/v3.11.9:...) [MSC v.1938 64 bit (AMD64)]`. Esto confirma que el cuaderno usa Python 3.11.9 y no otra versión instalada en el equipo.
 
-Borre `prueba.ipynb` al terminar. Si el kernel no aparece, repita el paso 5 de la instalación y vuelva a abrir Visual Studio Code.
+9. Cierre el cuaderno. En el Escritorio, haga clic derecho en `prueba.ipynb` y elija **Eliminar**. El archivo solo servía para esta comprobación.
+
+Si **Python 3.11** no aparece en la lista del punto 6, cierre Visual Studio Code, vuelva a abrirlo y repita desde el punto 4. Si sigue sin aparecer, revise que `python --version` muestre `Python 3.11.9` (paso 3 de la instalación) y que estén instaladas las extensiones Python y Jupyter (paso 7). Como alternativa, en el punto 5 puede elegir **Kernel de Jupyter existente** (Existing Jupyter Kernel) y después **Python 3.11**, el kernel registrado en el paso 5 de la instalación.
 
 ## Checklist final
 
@@ -254,16 +259,16 @@ Use esta lista para confirmar que cada paso de la preparación quedó bien. Marq
 - [ ] `code --list-extensions` incluye `ms-python.python`, `ms-toolsai.jupyter` y `ms-ceintl.vscode-language-pack-es` (paso 7).
 - [ ] Los menús de Visual Studio Code están en español: en la barra superior aparece el menú **Terminal** y, al abrirlo, la opción **Nueva terminal** (paso 8).
 
-Los tres puntos siguientes se revisan en el cuaderno `prueba.ipynb` de la sección [Comprobar que el equipo está listo](#comprobar-que-el-equipo-está-listo):
+Los tres puntos siguientes se revisan en el cuaderno `prueba.ipynb` de la sección [Comprobar que el equipo está listo](#comprobar-que-el-equipo-está-listo). Si alguno falla, revise los pasos 3, 5 y 7 de la instalación.
 
-- [ ] Al pulsar **Seleccionar kernel**, arriba a la derecha del cuaderno, aparece la opción **Python 3.11** y queda seleccionada (paso 5).
-- [ ] La celda con `print("listo")` muestra el texto `listo` debajo de la celda (paso 5).
-- [ ] La celda con `import sys` y `print(sys.version)` muestra un texto que empieza con `3.11.9` (paso 5).
+- [ ] En **Seleccionar kernel > Entornos de Python** aparece **Python 3.11** (versión `3.11.9`) y queda seleccionado en el cuaderno (puntos 4 a 6).
+- [ ] La celda con `print("listo")` muestra el texto `listo` debajo de la celda (punto 7).
+- [ ] La celda con `import sys` y `print(sys.version)` muestra un texto que empieza con `3.11.9` (punto 8).
 
 **Equipo y seguridad**
 
 - [ ] La cuenta preparada es la misma que usará el participante.
-- [ ] Se borró `prueba.ipynb` del escritorio.
+- [ ] Al terminar la comprobación, ya borró el archivo `prueba.ipynb` del Escritorio (punto 9).
 - [ ] No hay mensajes reales de clientes ni datos bancarios en el equipo de práctica.
 
 Cuando todas las casillas estén marcadas, el ambiente está listo para la práctica.
